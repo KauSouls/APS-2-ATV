@@ -1,3 +1,26 @@
-modules = ["java-17"]
+modules = ["java-graalvm22.3"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "run"
+
+[[workflows.workflow]]
+name = "run"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "mkdir -p bin && javac -d bin src/Main.java src/stores/*.java src/pizzas/*.java src/factories/*.java src/ingredients/*.java && java -cp bin Main"
+
+[workflows.workflow.metadata]
+outputType = "console"
